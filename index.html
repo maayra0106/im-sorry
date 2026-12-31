@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- EDIT 1: the name shown on the browser tab -->
+<title>A little apology</title>
+
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 70px;
+    box-sizing: border-box;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #5b4a63;
+
+    /* Pastel plaid background: change these colours if you like */
+    background-color: #fff7f0;
+    background-image:
+      repeating-linear-gradient(0deg,
+        transparent 0 40px,
+        rgba(255, 170, 190, 0.30) 40px 80px,
+        transparent 80px 95px,
+        rgba(160, 205, 240, 0.35) 95px 105px,
+        transparent 105px 120px),
+      repeating-linear-gradient(90deg,
+        transparent 0 40px,
+        rgba(255, 170, 190, 0.30) 40px 80px,
+        transparent 80px 95px,
+        rgba(175, 220, 180, 0.40) 95px 105px,
+        transparent 105px 120px);
+  }
+
+  .card {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    padding: 70px 50px;
+    box-sizing: border-box;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.92);
+    border: 6px double #e9a3b9;
+    border-radius: 8px;
+    box-shadow: 0 10px 35px rgba(120, 90, 130, 0.18);
+  }
+
+  h1 { font-size: 46px; margin: 0 0 10px; color: #c4668a; }
+  h2 { font-size: 21px; margin: 0 0 25px; font-weight: normal; font-style: italic; }
+  p  { font-size: 18px; line-height: 1.7; }
+
+  /* Each lily sits centred on a corner of the border */
+  .flower { position: absolute; width: 160px; height: 160px; }
+  .top-left     { top: -75px; left: -75px; transform: rotate(0deg); }
+  .top-right    { top: -75px; right: -75px; transform: rotate(90deg); }
+  .bottom-right { bottom: -75px; right: -75px; transform: rotate(180deg); }
+  .bottom-left  { bottom: -75px; left: -75px; transform: rotate(270deg); }
+
+  @media (max-width: 850px) {
+    body { padding: 55px 45px; }
+  }
+
+  @media (max-width: 500px) {
+    .card { padding: 60px 25px; }
+    h1 { font-size: 34px; }
+    .flower { width: 95px; height: 95px; }
+    .top-left     { top: -42px; left: -42px; }
+    .top-right    { top: -42px; right: -42px; }
+    .bottom-right { bottom: -42px; right: -42px; }
+    .bottom-left  { bottom: -42px; left: -42px; }
+  }
+  /* The question screens and buttons */
+  [hidden] { display: none !important; }
+  .question { text-align: center; }
+  .question h1 { margin-bottom: 35px; text-shadow: 0 0 12px #fff, 0 0 6px #fff; }
+  button {
+    font-family: inherit;
+    font-size: 19px;
+    margin: 8px;
+    padding: 14px 30px;
+    color: #5b4a63;
+    background: #fff;
+    border: 3px solid #e9a3b9;
+    border-radius: 40px;
+    cursor: pointer;
+  }
+  button:hover { background: #fbd3df; }
+</style>
+</head>
+<body>
+
+<!-- The lily drawing (no need to edit this part) -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="lily" viewBox="-70 -70 140 140">
+    <!-- leaves -->
+    <g fill="#a8cfa4" stroke="#7fae7d" stroke-width="1.5">
+      <path d="M8 0 Q40 -18 69 -6 Q42 14 8 0Z"/>
+      <path d="M0 8 Q-18 40 -6 69 Q14 42 0 8Z"/>
+    </g>
+    <!-- petals -->
+    <g stroke="#d16c92" stroke-width="1.5" stroke-linejoin="round">
+      <g transform="rotate(0)"><path fill="#fbd0dd" d="M0 0 C-17 -12 -18 -34 0 -54 C18 -34 17 -12 0 0Z"/><path fill="none" stroke="#e58aab" d="M0 -6 L0 -40"/></g>
+      <g transform="rotate(120)"><path fill="#fbd0dd" d="M0 0 C-17 -12 -18 -34 0 -54 C18 -34 17 -12 0 0Z"/><path fill="none" stroke="#e58aab" d="M0 -6 L0 -40"/></g>
+      <g transform="rotate(240)"><path fill="#fbd0dd" d="M0 0 C-17 -12 -18 -34 0 -54 C18 -34 17 -12 0 0Z"/><path fill="none" stroke="#e58aab" d="M0 -6 L0 -40"/></g>
+      <g transform="rotate(60)"><path fill="#ffe6ed" d="M0 0 C-17 -12 -18 -34 0 -54 C18 -34 17 -12 0 0Z"/><path fill="none" stroke="#e58aab" d="M0 -6 L0 -40"/></g>
+      <g transform="rotate(180)"><path fill="#ffe6ed" d="M0 0 C-17 -12 -18 -34 0 -54 C18 -34 17 -12 0 0Z"/><path fill="none" stroke="#e58aab" d="M0 -6 L0 -40"/></g>
+      <g transform="rotate(300)"><path fill="#ffe6ed" d="M0 0 C-17 -12 -18 -34 0 -54 C18 -34 17 -12 0 0Z"/><path fill="none" stroke="#e58aab" d="M0 -6 L0 -40"/></g>
+      <g transform="rotate(0)" fill="#c9557f" stroke="none"><circle cx="-4" cy="-17" r="1.3"/><circle cx="4" cy="-21" r="1.3"/><circle cx="0" cy="-13" r="1.1"/></g>
+      <g transform="rotate(60)" fill="#c9557f" stroke="none"><circle cx="-4" cy="-17" r="1.3"/><circle cx="4" cy="-21" r="1.3"/><circle cx="0" cy="-13" r="1.1"/></g>
+      <g transform="rotate(120)" fill="#c9557f" stroke="none"><circle cx="-4" cy="-17" r="1.3"/><circle cx="4" cy="-21" r="1.3"/><circle cx="0" cy="-13" r="1.1"/></g>
+      <g transform="rotate(180)" fill="#c9557f" stroke="none"><circle cx="-4" cy="-17" r="1.3"/><circle cx="4" cy="-21" r="1.3"/><circle cx="0" cy="-13" r="1.1"/></g>
+      <g transform="rotate(240)" fill="#c9557f" stroke="none"><circle cx="-4" cy="-17" r="1.3"/><circle cx="4" cy="-21" r="1.3"/><circle cx="0" cy="-13" r="1.1"/></g>
+      <g transform="rotate(300)" fill="#c9557f" stroke="none"><circle cx="-4" cy="-17" r="1.3"/><circle cx="4" cy="-21" r="1.3"/><circle cx="0" cy="-13" r="1.1"/></g>
+      <g transform="rotate(15)"><path d="M0 0 Q5 -13 2 -27" fill="none" stroke="#9bb86a" stroke-width="1.6"/><ellipse cx="2" cy="-28" rx="2.5" ry="4.5" fill="#d98a3d" stroke="none"/></g>
+      <g transform="rotate(75)"><path d="M0 0 Q5 -13 2 -27" fill="none" stroke="#9bb86a" stroke-width="1.6"/><ellipse cx="2" cy="-28" rx="2.5" ry="4.5" fill="#d98a3d" stroke="none"/></g>
+      <g transform="rotate(135)"><path d="M0 0 Q5 -13 2 -27" fill="none" stroke="#9bb86a" stroke-width="1.6"/><ellipse cx="2" cy="-28" rx="2.5" ry="4.5" fill="#d98a3d" stroke="none"/></g>
+      <g transform="rotate(195)"><path d="M0 0 Q5 -13 2 -27" fill="none" stroke="#9bb86a" stroke-width="1.6"/><ellipse cx="2" cy="-28" rx="2.5" ry="4.5" fill="#d98a3d" stroke="none"/></g>
+      <g transform="rotate(255)"><path d="M0 0 Q5 -13 2 -27" fill="none" stroke="#9bb86a" stroke-width="1.6"/><ellipse cx="2" cy="-28" rx="2.5" ry="4.5" fill="#d98a3d" stroke="none"/></g>
+      <g transform="rotate(315)"><path d="M0 0 Q5 -13 2 -27" fill="none" stroke="#9bb86a" stroke-width="1.6"/><ellipse cx="2" cy="-28" rx="2.5" ry="4.5" fill="#d98a3d" stroke="none"/></g>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ========== SCREEN 1: the first question ========== -->
+<div class="question" id="screen1">
+
+  <!-- EDIT 6: first question -->
+  <h1>Do you forgive me?</h1>
+
+  <!-- EDIT 7: the two buttons -->
+  <button onclick="show('main')">Yes</button>
+  <button onclick="show('screen2')">No</button>
+
+</div>
+
+<!-- ========== SCREEN 2: shown after "No" ========== -->
+<div class="question" id="screen2" hidden>
+
+  <!-- EDIT 8: second question -->
+  <h1>Are you sure?</h1>
+
+  <!-- EDIT 9: the two buttons -->
+  <button onclick="show('main')">No, I change my mind</button>
+  <button onclick="show('main')">No, I love you and I forgive you</button>
+
+</div>
+
+<!-- ========== MAIN PAGE: the lilies ========== -->
+<div class="card" id="main" hidden>
+
+  <!-- Lilies on two corners of the white box -->
+  <svg class="flower top-left"><use href="#lily"/></svg>
+  <svg class="flower bottom-right"><use href="#lily"/></svg>
+
+
+  <!-- ========== EDIT YOUR TEXT BELOW ========== -->
+
+  <!-- EDIT 2: big heading -->
+  <h1>I'm so sorry</h1>
+
+  <!-- EDIT 3: smaller heading -->
+  <h2>(a peaceful offering in your love language)</h2>
+
+  <!-- EDIT 4: first paragraph -->
+  <p>Hiii sweetie <3 This seems a bit not like me I know (im gonna admit I used some help from your fav ai) but like, I did some things on my own :)) Im just writing this to apologize for my behavior yesterday. I become extremely aware of my actions and words the very next day rather than during the moment, and what I said yesterday was just, horrible. I wouldn't wish anything bad to happen to you ever, and neither would I willingly (in my senses and feelings aside) say those things that I did yesterday. My emotions and overthinking took the best of me and I ended up hurting the person I love the most. In fact, I will be honest and say I have done this before too and I have said things you don't deserve to hear. I end up ruining your day and just make it harder for you to love me the way I ask you to. Now to be fair to you and to myself, you don't have to forgive me so quickly, I do deserve some sort of punishment. 
+All that you should know is that I love you a lot. You've never given me a chance to actually think, in any way, that you're a bad person or like other men, because the truth is, you're not. Your patience with me is just beyond my understanding. I'm incredibly grateful to have you as my partner.
+I love you jaanu and I hope you forgive me soon.</p>
+
+
+</div>
+
+<!-- This switches between the screens (no need to edit) -->
+<script>
+  function show(name) {
+    ["screen1", "screen2", "main"].forEach(function (id) {
+      document.getElementById(id).hidden = (id !== name);
+    });
+  }
+</script>
+
+</body>
+</html>
